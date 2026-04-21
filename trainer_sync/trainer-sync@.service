@@ -1,0 +1,19 @@
+[Unit]
+Description=trainer-sync — EPRC to Garmin + Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i/trainer-sync
+EnvironmentFile=/home/%i/trainer-sync/.env
+ExecStart=/home/%i/trainer-sync/.venv/bin/python -m trainer_sync run
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=trainer-sync
+
+[Install]
+WantedBy=multi-user.target
