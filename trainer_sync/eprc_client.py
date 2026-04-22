@@ -84,7 +84,11 @@ class EprcClient:
                 "username": self._username,
                 "password": self._password,
             },
-            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                # Mirrors the browser login flow (js/login.js): Basic client:secret.
+                "Authorization": "Basic Y2xpZW50OnNlY3JldA==",
+            },
         )
         if resp.status_code != 200:
             raise EprcAuthError(f"Login failed HTTP {resp.status_code}: {resp.text[:300]}")
