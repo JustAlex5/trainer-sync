@@ -23,6 +23,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Compute short run tag
+        id: meta
+        run: echo "short_tag=$(printf '%03d' '${{ github.run_number }}')" >> "$GITHUB_OUTPUT"
+
       - name: Build and push image
         uses: docker/build-push-action@v6
         with:
@@ -31,3 +35,4 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/trainer-sync:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/trainer-sync:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/trainer-sync:${{ steps.meta.outputs.short_tag }}
