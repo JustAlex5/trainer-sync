@@ -14,10 +14,9 @@ Incoming commands (from you):
 The bot only responds to messages from your own chat_id for security.
 """
 from __future__ import annotations
-import asyncio
 import logging
 import re
-from datetime import date, time, timezone
+from datetime import date
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
@@ -33,7 +32,7 @@ from .formatter import (
     format_override_error,
     format_weekly_summary,
 )
-from .models import Workout, WorkoutType
+from .models import Workout
 from .state import State
 
 log = logging.getLogger(__name__)

@@ -46,11 +46,11 @@ def format_weekly_summary(
 
         gid = _find_garmin_id(w, sync_results)
         if gid and gid != "dry-run":
-            lines.append(f"    ✅ synced to Garmin")
+            lines.append("    ✅ synced to Garmin")
         elif gid == "dry-run":
-            lines.append(f"    🔵 dry-run")
+            lines.append("    🔵 dry-run")
         else:
-            lines.append(f"    ❌ sync failed — tap to retry")
+            lines.append("    ❌ sync failed — tap to retry")
 
     lines += [
         "",

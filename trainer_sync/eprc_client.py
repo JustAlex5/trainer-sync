@@ -202,12 +202,12 @@ def _parse_workout(w: dict) -> Workout | None:
 
     laps = [
         Lap(
-            duration=str(l.get("duration", "")),
-            planned_pace=str(l.get("plannedPace", "")),
-            recovery=str(l.get("recovery", "")),
+            duration=str(lap_item.get("duration", "")),
+            planned_pace=str(lap_item.get("plannedPace", "")),
+            recovery=str(lap_item.get("recovery", "")),
         )
-        for l in (w.get("laps") or [])
-        if isinstance(l, dict)
+        for lap_item in (w.get("laps") or [])
+        if isinstance(lap_item, dict)
     ]
 
     is_race = bool(w.get("isRace"))
