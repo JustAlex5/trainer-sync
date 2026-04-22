@@ -2,17 +2,15 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-# Install deps first (layer cache — only rebuilds when pyproject.toml changes)
-COPY pyproject.toml .
-RUN pip install --no-cache-dir -e . 2>/dev/null || true
-
-# Copy source
+# Copy everything first (simpler and safer)
 COPY . .
-# Re-install in case pyproject changed
+
+# Install dependencies from pyproject.toml
 RUN pip install --no-cache-dir -e .
 
-# State DB lives in a volume, not inside the image
+# State DB volume
 VOLUME ["/data"]
 ENV STATE_DB_PATH=/data/state.db
 
-CMD ["python", "-m", "trainer_sync", "run"]
+# Run your CLI
+CMD ["python", "-m", "trainer_sync.cli", "run"]

@@ -277,8 +277,12 @@ class TrainerBot:
             misfire_grace_time=600,
         )
 
-        scheduler.start()
-        log.info("Bot started. weekly=SAT 18:00, morning=daily 06:00, tz=%s", tz)
+        async def post_init(app):
+            scheduler.start()
+
+        self._app.post_init = post_init
+
+        log.info("Bot starting... weekly=SAT 18:00, morning=daily 06:00, tz=%s", tz)
         if s.dry_run:
             log.warning("DRY RUN — no actual Garmin pushes or Telegram sends")
 
